@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ROBLOX Support</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Montserrat',sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+
+    background:
+    linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.8)),
+    url('https://tr.rbxcdn.com/180DAY-f4f2fb2e2c7a9f4f4a7a0e2c4fdf2f26/768/432/Image/Webp/noFilter');
+
+    background-size:cover;
+    background-position:center;
+}
+
+/* BACKGROUND GLOW */
+
+.glow{
+    position:absolute;
+    width:500px;
+    height:500px;
+    border-radius:50%;
+    filter:blur(120px);
+    opacity:.22;
+    animation:float 7s ease-in-out infinite;
+}
+
+.glow.red{
+    background:#ff0000;
+    top:-120px;
+    left:-120px;
+}
+
+.glow.blue{
+    background:#009dff;
+    bottom:-120px;
+    right:-120px;
+    animation-delay:2s;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(30px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+/* MAIN CARD */
+
+.card{
+    position:relative;
+    width:540px;
+    padding:42px;
+
+    border-radius:34px;
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    backdrop-filter:blur(24px);
+
+    box-shadow:
+    0 10px 45px rgba(0,0,0,.55),
+    inset 0 0 25px rgba(255,255,255,.04);
+
+    overflow:hidden;
+}
+
+/* SHINE EFFECT */
+
+.card::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:-130%;
+    width:100%;
+    height:100%;
+
+    background:linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,.08),
+        transparent
+    );
+
+    animation:shine 5s linear infinite;
+}
+
+@keyframes shine{
+    100%{
+        left:150%;
+    }
+}
+
+/* LOGO */
+
+.logo{
+    width:78px;
+    height:78px;
+
+    margin:auto;
+    margin-bottom:22px;
+
+    border-radius:24px;
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    color:white;
+    font-size:38px;
+    font-weight:800;
+
+    box-shadow:0 5px 25px rgba(0,0,0,.45);
+}
+
+/* TEXT */
+
+.title{
+    text-align:center;
+    color:white;
+    font-size:40px;
+    font-weight:800;
+    letter-spacing:1px;
+}
+
+.subtitle{
+    text-align:center;
+    margin-top:10px;
+    margin-bottom:34px;
+
+    color:rgba(255,255,255,.65);
+
+    font-size:14px;
+}
+
+/* TEXTAREA */
+
+textarea{
+    width:100%;
+    height:160px;
+
+    resize:none;
+
+    border:none;
+    outline:none;
+
+    padding:22px;
+
+    border-radius:24px;
+
+    background:rgba(255,255,255,.07);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    color:white;
+
+    font-size:15px;
+
+    transition:.25s;
+
+    margin-bottom:18px;
+}
+
+textarea::placeholder{
+    color:rgba(255,255,255,.42);
+}
+
+textarea:focus{
+    background:rgba(255,255,255,.09);
+
+    border:1px solid rgba(255,255,255,.18);
+}
+
+/* FILE */
+
+.file{
+    width:100%;
+
+    padding:16px;
+
+    border-radius:18px;
+
+    background:rgba(255,255,255,.06);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    color:white;
+
+    margin-bottom:22px;
+}
+
+/* BUTTON */
+
+button{
+    width:100%;
+    height:64px;
+
+    border:none;
+    outline:none;
+
+    border-radius:22px;
+
+    background:linear-gradient(
+        135deg,
+        #ff3030,
+        #ff0000
+    );
+
+    color:white;
+
+    font-size:18px;
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.22s;
+
+    box-shadow:
+    0 10px 30px rgba(255,0,0,.35);
+}
+
+button:hover{
+    transform:translateY(-3px) scale(1.01);
+
+    box-shadow:
+    0 14px 35px rgba(255,0,0,.5);
+}
+
+button:active{
+    transform:scale(.98);
+}
+
+/* STATUS */
+
+.status{
+    margin-top:18px;
+
+    text-align:center;
+
+    font-size:14px;
+
+    color:#8eff8e;
+}
+
+/* FOOTER */
+
+.footer{
+    margin-top:24px;
+
+    text-align:center;
+
+    font-size:12px;
+
+    color:rgba(255,255,255,.35);
+
+    letter-spacing:1px;
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+    .card{
+        width:92%;
+        padding:28px;
+    }
+
+    .title{
+        font-size:30px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="glow red"></div>
+<div class="glow blue"></div>
+
+<div class="card">
+
+    <div class="logo">◼</div>
+
+    <div class="title">
+        ROBLOX SUPPORT
+    </div>
+
+    <div class="subtitle">
+        Send files, screenshots, bug reports and messages directly to support.
+    </div>
+
+    <textarea
+        id="message"
+        placeholder="Send here..."
+    ></textarea>
+
+    <input
+        type="file"
+        id="fileInput"
+        class="file"
+    >
+
+    <button onclick="sendToDiscord()">
+        SEND MESSAGE
+    </button>
+
+    <div class="status" id="status"></div>
+
+    <div class="footer">
+        POWERED BY DISCORD WEBHOOKS
+    </div>
+
+</div>
+
+<script>
+
+const webhookURL = "https://discord.com/api/webhooks/1507880611891904587/VRZgvk316FA_2ywrzRDhM7c4Fnk4H4L7hfL-Mjk7FBXtX_R9EOeHbx99_9K14SLkHNYn";
+
+async function sendToDiscord(){
+
+    const message = document.getElementById("message").value;
+    const fileInput = document.getElementById("fileInput");
+    const status = document.getElementById("status");
+
+    if(!message && fileInput.files.length === 0){
+
+        status.innerHTML = "Please enter a message or upload a file.";
+        status.style.color = "#ff9a9a";
+
+        return;
+    }
+
+    const formData = new FormData();
+
+    formData.append(
+        "payload_json",
+
+        JSON.stringify({
+
+            username:"ROBLOX SUPPORT",
+
+            avatar_url:"https://upload.wikimedia.org/wikipedia/commons/7/7e/Roblox_Logo_2022.jpg",
+
+            content:
+`🎮 NEW SUPPORT MESSAGE
+
+📝 MESSAGE:
+${message || "No message provided"}
+
+📎 FILE:
+${fileInput.files.length > 0 ? fileInput.files[0].name : "No file uploaded"}
+`
+
+        })
+    );
+
+    if(fileInput.files.length > 0){
+
+        formData.append(
+            "file",
+            fileInput.files[0]
+        );
+
+    }
+
+    try{
+
+        const response = await fetch(
+            webhookURL,
+            {
+                method:"POST",
+                body:formData
+            }
+        );
+
+        if(response.ok){
+
+            status.innerHTML = "Message successfully sent.";
+            status.style.color = "#8eff8e";
+
+            document.getElementById("message").value = "";
+            fileInput.value = "";
+
+        }else{
+
+            status.innerHTML = "Webhook failed.";
+            status.style.color = "#ff9a9a";
+
+        }
+
+    }catch(error){
+
+        status.innerHTML = "Connection error.";
+        status.style.color = "#ff9a9a";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
